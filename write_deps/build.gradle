@@ -1,0 +1,42 @@
+plugins {
+    id 'java'
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation 'org.apache.commons:commons-lang3:3.12.0'
+    testImplementation platform('org.junit:junit-bom:5.10.0')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    implementation 'org.apache.commons:commons-lang3:3.10'
+    implementation 'org.apache.commons:commons-lang3:3.12.0'  // newer version
+    implementation 'com.google.guava:guava:31.0.1-jre'
+    implementation 'com.google.guava:guava:30.0-jre'
+}
+
+tasks.named("processResources") {
+    doFirst {
+        println "started...."
+        File outDir = layout.buildDirectory.dir("generated-resources").get().asFile
+        File outFile = new File(outDir, "config.properties")
+        outDir.mkdirs()
+        def depMap = [:]
+        configurations.compileClasspath.resolvedConfiguration.resolvedArtifacts.each { art ->
+            def group = art.moduleVersion.id.group
+            def name = art.moduleVersion.id.name
+            def version = art.moduleVersion.id.version
+            def key = "${group}:${name}"
+            if (!depMap.containsKey(key) || version > depMap[key]) {
+                depMap[key] = version
+            }
+        }
+        def lines = depMap.keySet().sort().collect { key -> "${key}=${depMap[key]}" }
+        outFile.text = lines.join('\n')
+        println "Wrote config.properties to: ${outFile.absolutePath}"
+    }
+    from(layout.buildDirectory.dir("generated-resources")) {
+        include "config.properties"
+    }
+}

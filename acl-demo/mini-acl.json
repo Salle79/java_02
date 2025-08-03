@@ -1,0 +1,10 @@
+{
+  "version": "1.0.0",
+  "module": "baseline",
+  "acl": [
+    { "basePath": "api/foo/1", "method": "GET", "access": { "path": "foo.1", "permission": "Read" } },
+    { "basePath": "api/foo/2", "method": "GET", "access": { "path": "foo.2", "permission": "Read" } },
+    { "basePath": "api/bar/1", "method": "POST", "access": { "path": "bar.1", "permission": "Write" } },
+    { "basePath": "api/bar/2", "method": "POST", "access": { "path": "bar.2", "permission": "Write" } }
+  ]
+}

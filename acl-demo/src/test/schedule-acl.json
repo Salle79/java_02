@@ -1,0 +1,59 @@
+{
+  "version": "1.0.0",
+  "module": "scheduler",
+  "acl": [
+    {
+      "basePath": "schedule/jobs",
+      "method": "GET",
+      "access": { "path": "se.cambio.platform.scheduler.schedule", "permission": "Read" }
+    },
+    {
+      "basePath": "schedule/jobs",
+      "method": "POST",
+      "access": { "path": "se.cambio.platform.scheduler.schedule", "permission": "Write" }
+    },
+    {
+      "basePath": "schedule/jobs/.*",
+      "method": "DELETE",
+      "access": { "path": "se.cambio.platform.scheduler.schedule", "permission": "Write" }
+    },
+    {
+      "basePath": "schedule/configs/\\d+/ready",
+      "method": "GET",
+      "access": { "path": "se.cambio.platform.scheduler.schedule", "permission": "Read" }
+    },
+    {
+      "basePath": "se.cambiosys.spider.ScheduleModule.remote.ScheduleManagerEjb",
+      "action": [
+        "book", "bookModifiedTime", "bookOnAction", "rebook", "rebookModifiedTime", "modifyTime"
+      ],
+      "access": { "path": "se.cambiosys.client.resourceplanningmodule.Schedule", "permission": "Book" }
+    },
+    {
+      "basePath": "se.cambiosys.spider.SchemeModule.remote.SchemeManagerEjb",
+      "action": ["getByIds.*", "*.*"],
+      "access": { "path": "se.cambiosys.client.resourceplanningmodule.Schedule", "permission": "Book" }
+    },
+
+    // -------------------------------------------------------------------
+    // Dummy method rules for unrelated resources (duplicate this section
+    // as many times as needed to create a worst-case file with thousands
+    // of entries). These rules will not affect lookups for existing resources.
+    {
+      "basePath": "dummy.Resource0",
+      "action": [ "call" ],
+      "access": { "path": "dummy.Path0", "permission": "DummyPerm0" }
+    },
+    {
+      "basePath": "dummy.Resource1",
+      "action": [ "call" ],
+      "access": { "path": "dummy.Path1", "permission": "DummyPerm1" }
+    },
+    {
+      "basePath": "dummy.Resource2",
+      "action": [ "call" ],
+      "access": { "path": "dummy.Path2", "permission": "DummyPerm2" }
+    }
+    // …repeat for as many dummy entries as needed…
+  ]
+}

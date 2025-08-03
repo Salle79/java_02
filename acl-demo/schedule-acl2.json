@@ -1,0 +1,149 @@
+{
+  "version": "1.0.0",
+  "module": "scheduler",
+  "acl": [
+    {
+      "basePath": "schedule/jobs",
+      "method": "GET",
+      "access": {
+        "path": "se.cambio.platform.scheduler.schedule",
+        "permission": "Read"
+      }
+    },
+    {
+      "basePath": "schedule/jobs",
+      "method": "POST",
+      "access": {
+        "path": "se.cambio.platform.scheduler.schedule",
+        "permission": "Write"
+      }
+    },
+    {
+      "basePath": "schedule/jobs/.*",
+      "method": "DELETE",
+      "access": {
+        "path": "se.cambio.platform.scheduler.schedule",
+        "permission": "Write"
+      }
+    },
+    {
+      "basePath": "schedule/configs/\\d+/ready",
+      "method": "GET",
+      "access": {
+        "path": "se.cambio.platform.scheduler.schedule",
+        "permission": "Read"
+      }
+    },
+    {
+      "basePath": "se.cambiosys.spider.ScheduleModule.remote.ScheduleManagerEjb",
+      "action": [
+        "book",
+        "bookModifiedTime",
+        "bookOnAction",
+        "rebook",
+        "rebookModifiedTime",
+        "modifyTime"
+      ],
+      "access": {
+        "path": "se.cambiosys.client.resourceplanningmodule.Schedule",
+        "permission": "Book"
+      }
+    },
+    {
+      "basePath": "se.cambiosys.spider.SchemeModule.remote.SchemeManagerEjb",
+      "action": [
+        "action0",
+        "action1",
+        "action2",
+        "action3",
+        "action4",
+        "action5",
+        "action6",
+        "action7",
+        "action8",
+        "action9",
+        "action10",
+        "action11",
+        "action12",
+        "action13",
+        "action14",
+        "*.*"
+      ],
+      "access": {
+        "path": "se.cambiosys.client.resourceplanningmodule.Schedule",
+        "permission": "Book"
+      }
+    },
+
+    {
+      "basePath": "schedule/extra0/.*",
+      "method": "GET",
+      "access": { "path": "dummy.extra0", "permission": "Read" }
+    },
+    {
+      "basePath": "schedule/extra1/.*",
+      "method": "GET",
+      "access": { "path": "dummy.extra1", "permission": "Read" }
+    },
+    {
+      "basePath": "schedule/extra2/.*",
+      "method": "GET",
+      "access": { "path": "dummy.extra2", "permission": "Read" }
+    },
+    {
+      "basePath": "schedule/extra3/.*",
+      "method": "GET",
+      "access": { "path": "dummy.extra3", "permission": "Read" }
+    },
+    {
+      "basePath": "schedule/extra4/.*",
+      "method": "GET",
+      "access": { "path": "dummy.extra4", "permission": "Read" }
+    },
+    {
+      "basePath": "schedule/extra5/.*",
+      "method": "GET",
+      "access": { "path": "dummy.extra5", "permission": "Read" }
+    },
+    {
+      "basePath": "schedule/extra6/.*",
+      "method": "GET",
+      "access": { "path": "dummy.extra6", "permission": "Read" }
+    },
+    {
+      "basePath": "schedule/extra7/.*",
+      "method": "GET",
+      "access": { "path": "dummy.extra7", "permission": "Read" }
+    },
+    {
+      "basePath": "schedule/extra8/.*",
+      "method": "GET",
+      "access": { "path": "dummy.extra8", "permission": "Read" }
+    },
+    {
+      "basePath": "schedule/extra9/.*",
+      "method": "GET",
+      "access": { "path": "dummy.extra9", "permission": "Read" }
+    },
+    {
+      "basePath": "schedule/extra10/.*",
+      "method": "GET",
+      "access": { "path": "dummy.extra10", "permission": "Read" }
+    },
+    {
+      "basePath": "schedule/extra11/.*",
+      "method": "GET",
+      "access": { "path": "dummy.extra11", "permission": "Read" }
+    },
+    {
+      "basePath": "schedule/extra12/.*",
+      "method": "GET",
+      "access": { "path": "dummy.extra12", "permission": "Read" }
+    },
+    {
+      "basePath": "schedule/extra13/.*",
+      "method": "GET",
+      "access": { "path": "dummy.extra13", "permission": "Read" }
+    }
+  ]
+}
